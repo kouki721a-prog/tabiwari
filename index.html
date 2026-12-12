@@ -1813,8 +1813,8 @@ function viewHomeEmpty(){
   if (ui.lpHero0 == null) ui.lpHero0 = performance.now();
   const he = performance.now() - ui.lpHero0, hero = he > 1800 ? { cls: ' done', st: '' } : { cls: '', st: ' style="--lp-e:' + Math.round(he) + 'ms"' };
   const tf = (v, lab, sample, al) => '<button type="button" class="lp-f" data-a="new-focus" data-v="' + v + '" aria-label="' + al + '"><small>' + lab + '</small><b>' + sample + '</b></button>';   // v211: each field of the sample ticket starts a trip at that field
-  const ticket = '<div class="lp-tk"><div class="lp-tk-top"><div class="lp-tk-hd" aria-hidden="true"><span>TRIP TICKET</span><span>SAMPLE</span></div><div class="lp-tk-grid">' + tf('name', '行き先', '箱根 1泊2日', '行き先を入れて、旅行をつくる') + tf('dates', '日程', '11/18 – 19', '日程を選んで、旅行をつくる') + tf('me', 'メンバー', 'あおい・けんた・みく', '名前を入れて、旅行をつくる') + tf('budget', '予算', '80,000円', '予算を入れて、旅行をつくる') + '</div></div>' +
-    '<div class="lp-tk-bot" aria-hidden="true"><div><small>1人あたり</small><b>26,667円</b></div><i class="lp-bars"></i></div><span class="lp-tk-stamp" aria-hidden="true">初</span></div><div class="lp-hint">欄を押すと、あなたの旅行を、書き始められます。</div>';
+  const ticket = '<div class="lp-tk"><div class="lp-tk-top"><div class="lp-tk-hd" aria-hidden="true"><span>TRIP TICKET</span><span>SAMPLE</span></div><div class="lp-tk-grid">' + tf('name', '行き先', '箱根 年越し1泊2日', '行き先を入れて、旅行をつくる') + tf('dates', '日程', '12/31 – 1/1', '日程を選んで、旅行をつくる') + tf('me', 'メンバー', 'あおい・けんた・みく', '名前を入れて、旅行をつくる') + tf('budget', '予算', '135,000円', '予算を入れて、旅行をつくる') + '</div></div>' +
+    '<div class="lp-tk-bot" aria-hidden="true"><div><small>1人あたり</small><b>45,000円</b></div><i class="lp-bars"></i></div><span class="lp-tk-stamp" aria-hidden="true">初</span></div><div class="lp-hint">欄を押すと、あなたの旅行を、書き始められます。</div>';
   const topLine = lineAcct.login && !lineAcct.user && !lineAcct.waiting ? '<button class="lineg sm hd" data-a="line-login" aria-label="LINEでログイン"><img src="icons/line-login-icon.png" alt=""><span>LINEでログイン</span></button>' : '';
   return '<div class="home0' + (isStandalone() ? ' sa' : '') + '">' + brandRow(topLine) + installBanner(true) + remoteCard() +
     '<div class="lp-hero' + hero.cls + '"' + hero.st + '><h2 class="lp-h">旅のお金を、片づけます。</h2><p class="lp-lead">友だちやパートナーとの国内旅行は、「いくら出したっけ」となりがちです。出発前の積立から、帰ったあとの精算まで、順に進められます。</p>' + ticket +
@@ -1828,7 +1828,7 @@ function viewHomeEmpty(){
     '<section class="lp-sec"><div class="lp-hd"><h2>割り勘の、明細</h2>' + ILL.note + '</div><div' + lpRv('feat', 'lp-feat') + '>' + feats.map(x => '<div class="ln"><b>' + x[0] + '</b><i></i><span>' + x[1] + '</span></div>').join('') + '</div></section>' +
     '<section class="lp-sec"><h2>お知らせで、忘れない</h2><p class="lp-sub">開かなくても、届きます。</p>' +
       '<div' + lpRv('n1', 'lp-note line') + '><b>LINEの公式アカウントから（精算の確定・立て替え）</b><div class="lp-bub">【' + APP_NAME + '】熱海の精算が確定しました。けんたさんに 2,000円 を送ってください。</div></div>' +
-      '<div' + lpRv('n2', 'lp-note') + '><b>アプリの通知（積立・記録のし忘れ）</b><div class="lp-bub">箱根まで、あと7日です。あなたの積立は、あと 16,667円 で目標です。</div></div></section>' +
+      '<div' + lpRv('n2', 'lp-note') + '><b>アプリの通知（積立・記録のし忘れ）</b><div class="lp-bub">箱根まで、あと7日です。あなたの積立は、あと 25,000円 で目標です。</div></div></section>' +
     '<section class="lp-sec"><div class="lp-hd"><h2>はじめ方</h2>' + ILL.map + '</div><ol' + lpRv('steps', 'lp-steps') + '>' + steps.map((x, i) => '<li><span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + x + '</span></li>').join('') + '</ol></section>' +
     '<section class="lp-sec lp-faq"><h2>よくある質問</h2><div' + lpRv('faq', '') + '>' + faq.map(x => '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>').join('') + '</div></section>' +
     '<div class="home0-bottom">' + (lineAcct.user ? '' : '<div class="home0-note"><b>旅行のデータは、この端末に保存されます。</b>LINEでログインすると、バックアップされて、端末を替えても戻せます。<div class="home0-note-sub">ログインしていないと、スマホを替えたときや、閲覧履歴を消したときに、旅行も消えます。</div></div>') + line + legalLinks() + '</div></div>' +
